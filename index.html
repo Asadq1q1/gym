@@ -156,6 +156,24 @@ h1 {
   color: var(--acc-ink);
   border-color: var(--acc);
 }
+/* Recovery / Zone 2 cards */
+.recovery-wrap { max-width:640px; margin:14px auto 4px; padding:0 16px; }
+.recovery-head { font-size:18px; font-weight:800; margin:0 0 8px; }
+.recovery-note { color:var(--mute); font-size:13px; margin-bottom:10px; }
+.recovery-grid { display:grid; grid-template-columns:1fr; gap:10px; }
+.recovery-card { background:var(--card); border:1px solid var(--line); border-inline-start:4px solid var(--acc); border-radius:10px; padding:12px; }
+.recovery-card h3 { margin:0 0 8px; font-size:16px; }
+.recovery-card label { display:block; font-size:13px; color:var(--mute); font-weight:700; margin:7px 0 4px; }
+.recovery-card select,.recovery-card input { width:100%; min-height:42px; border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:var(--bg); color:var(--ink); font:inherit; }
+.recovery-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+.recovery-actions button { flex:1; min-width:90px; border:1px solid var(--line); border-radius:8px; padding:9px; background:var(--pill-bg); color:var(--ink); font:inherit; font-weight:800; cursor:pointer; }
+.recovery-actions button.primary { background:var(--acc); color:var(--acc-ink); border-color:var(--acc); }
+.timer-display { font-family:'Space Grotesk',sans-serif; direction:ltr; text-align:center; font-size:26px; font-weight:700; padding:7px; margin-top:8px; border-radius:8px; background:var(--banner-bg); }
+.recovery-status { color:var(--mute); font-size:12px; margin-top:6px; }
+.generic-figure { background:#23282D; padding:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:190px; }
+.generic-figure svg { width:100%; max-width:145px; height:auto; display:block; }
+.generic-caption { color:#DCE1E6; font-size:11px; font-weight:700; margin-top:4px; }
+@media(min-width:560px) { .recovery-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 .tabs {
   display: flex;
   gap: 8px;
@@ -609,257 +627,6 @@ input:focus-visible {
 .set-line { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .set-lbl { flex: 1; font-size: 14px; font-weight: 700; }
 .motion-gif { max-width: 300px; }
-
-.motion-pair {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 8px;
-  width: 100%;
-  align-items: stretch;
-}
-.motion-slot {
-  position: relative;
-  background: #14171A;
-  border: 1px solid #363D44;
-  border-radius: 8px;
-  padding: 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.motion-slot svg {
-  width: 100%;
-  max-width: 210px;
-  height: auto;
-  display: block;
-}
-.slot-lbl {
-  margin-top: 4px;
-  font-size: 11px;
-  font-weight: 700;
-  color: #C5CCD3;
-  text-align: center;
-}
-.yt-shorts-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: 100%;
-  height: 100%;
-  min-height: 110px;
-  padding: 12px 8px;
-  border-radius: 8px;
-  background: #1E2226;
-  border: 1px solid #363D44;
-  color: #F4F3EF;
-  text-decoration: none;
-  text-align: center;
-  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-}
-.yt-shorts-btn:hover,
-.yt-shorts-btn:focus-visible {
-  border-color: #FF0033;
-  background: #262B30;
-  transform: translateY(-1px);
-}
-.yt-icon {
-  width: 44px;
-  height: 32px;
-  display: block;
-  flex-shrink: 0;
-}
-.yt-title {
-  font-size: 13px;
-  font-weight: 800;
-  color: #FFFFFF;
-  line-height: 1.3;
-}
-.yt-sub {
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  color: #C5CCD3;
-}
-
-.unit-btn {
-  min-width: 52px;
-  height: 42px;
-  border: 1px solid var(--line);
-  background: var(--pill-bg);
-  color: var(--ink);
-  border-radius: 8px;
-  padding: 0 10px;
-  font: inherit;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-  transition: background 0.15s, color 0.15s, border-color 0.15s;
-}
-.unit-btn.lbs {
-  background: var(--steel);
-  color: #FFFFFF;
-  border-color: var(--steel);
-}
-
-.reps-in {
-  width: 62px;
-  height: 42px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--ink);
-  border-radius: 8px;
-  padding: 6px;
-  font-family: "Inter", "Tajawal", sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  text-align: center;
-}
-.set-actions {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-}
-.add-set-btn {
-  border: 1px dashed var(--steel);
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.save-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 18px;
-  padding: 12px 14px;
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  flex-wrap: wrap;
-}
-.save-btn {
-  border: none;
-  background: var(--acc);
-  color: var(--acc-ink);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 800;
-  padding: 10px 18px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.save-status {
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mute);
-}
-.save-status.ok {
-  color: var(--acc);
-}
-.hdr-save {
-  font-size: 12px;
-  font-weight: 700;
-  color: #C5CCD3;
-  margin-top: 6px;
-}
-
-.unit-seg {
-  display: inline-flex;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-  background: var(--bg);
-}
-.unit-seg button {
-  border: none;
-  background: transparent;
-  color: var(--mute);
-  font: inherit;
-  font-size: 12px;
-  font-weight: 800;
-  padding: 5px 10px;
-  cursor: pointer;
-}
-.unit-seg button.on {
-  background: var(--acc);
-  color: var(--acc-ink);
-}
-.machine-unit-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-top: 10px;
-  padding-top: 8px;
-  border-top: 1px dashed var(--line);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--mute);
-}
-.sets-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 10px;
-}
-.set-col {
-  background: var(--bg);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  padding: 8px 6px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  align-items: stretch;
-}
-.set-col.on {
-  border-color: var(--acc);
-  background: var(--done);
-}
-.set-col-btn {
-  width: 100%;
-  height: 36px;
-  border-radius: 6px;
-  border: 2px solid var(--steel);
-  background: transparent;
-  color: var(--ink);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 800;
-  cursor: pointer;
-}
-.set-col-btn.on {
-  background: var(--acc);
-  border-color: var(--acc);
-  color: var(--acc-ink);
-}
-.set-col input {
-  width: 100%;
-  height: 38px;
-  border: 1px solid var(--line);
-  background: var(--card);
-  color: var(--ink);
-  border-radius: 6px;
-  padding: 4px 6px;
-  font-family: "Inter", "Tajawal", sans-serif;
-  font-size: 14px;
-  font-weight: 700;
-  text-align: center;
-}
-.set-col-lbl {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--mute);
-  text-align: center;
-}
 </style>
 </head>
 <body>
@@ -869,16 +636,20 @@ input:focus-visible {
       <h1>برنامج التمارين — أجهزة</h1>
       <button class="theme-btn" id="themeBtn" type="button">المظهر</button>
     </div>
-    <div class="sub">جسم كامل للمبتدئين (٣ أيام غير متتالية أسبوعياً) — مزود برسوم متحركة للحركة وخريطة العضلات المستهدفة لكل تمرين.</div>
+    <div class="sub">برنامج جسم كامل للمبتدئين — مقاومة لبناء العضلات مع كارديو Zone 2 في أيام الاستشفاء.</div>
     <div class="ss" id="sess"></div>
     <div class="prog-row">
       <span>تقدّم الجلسة</span>
       <span id="prog">٠ من ٠ مجموعة</span>
     </div>
     <div class="bar"><i id="fill"></i></div>
-    <div class="hdr-save" id="hdrSave">✓ الحفظ التلقائي على الجهاز مفعّل</div>
   </div>
 </header>
+<section class="recovery-wrap" aria-label="أيام الاستشفاء والكارديو">
+  <h2 class="recovery-head">أيام الاستشفاء — Zone 2</h2>
+  <div class="recovery-note">الأحد والثلاثاء والخميس: اختر نشاطاً مريحاً لمدة ٢٠–٣٠ دقيقة. الجمعة راحة كاملة. اجعل الشدة متوسطة بحيث تستطيع التحدث بجمل كاملة.</div>
+  <div class="recovery-grid" id="recoveryDays"></div>
+</section>
 <nav class="tabs" id="tabs"></nav>
 <main id="main"></main>
 <script>
@@ -1243,86 +1014,18 @@ var SESSIONS = {
 };
 
 function buildAnatomySVG(view, primary, secondary) {
-  function cls(m) {
-    if (primary.indexOf(m) !== -1) return 'fill="#B87D3B" class="m-active"';
-    if (secondary.indexOf(m) !== -1) return 'fill="#7D6242" opacity="0.85"';
-    return 'fill="#3B424A"';
-  }
-  var label = view === "front" ? "واجهة أمامية" : "واجهة خلفية";
-  var bodyBase = '<g stroke="#525B64" stroke-width="1">' +
-    '<circle cx="60" cy="18" r="10" fill="#3B424A"/>' +
-    '<rect x="55" y="28" width="10" height="7" rx="2" fill="#3B424A"/>' +
-    '<path d="M40,36 L80,36 L75,92 L45,92 Z" fill="#2E343B"/>' +
-    '<rect x="27" y="40" width="10" height="46" rx="5" fill="#2E343B"/>' +
-    '<rect x="83" y="40" width="10" height="46" rx="5" fill="#2E343B"/>' +
-    '<rect x="44" y="92" width="14" height="64" rx="6" fill="#2E343B"/>' +
-    '<rect x="62" y="92" width="14" height="64" rx="6" fill="#2E343B"/>' +
-  '</g>';
-
-  var muscles = "";
-  if (view === "front") {
-    muscles =
-      // Traps
-      '<path d="M46,35 L55,31 L65,31 L74,35 Z" ' + cls("traps") + '/>' +
-      // Front & Side Delts
-      '<ellipse cx="36" cy="42" rx="6" ry="8" ' + cls("front_delts") + '/>' +
-      '<ellipse cx="84" cy="42" rx="6" ry="8" ' + cls("front_delts") + '/>' +
-      '<ellipse cx="33" cy="44" rx="3.5" ry="7" ' + cls("side_delts") + '/>' +
-      '<ellipse cx="87" cy="44" rx="3.5" ry="7" ' + cls("side_delts") + '/>' +
-      // Chest
-      '<path d="M42,39 Q59,39 59,54 Q45,56 42,48 Z" ' + cls("chest") + '/>' +
-      '<path d="M78,39 Q61,39 61,54 Q75,56 78,48 Z" ' + cls("chest") + '/>' +
-      // Biceps
-      '<ellipse cx="32" cy="58" rx="4" ry="9" ' + cls("biceps") + '/>' +
-      '<ellipse cx="88" cy="58" rx="4" ry="9" ' + cls("biceps") + '/>' +
-      // Forearms
-      '<ellipse cx="31" cy="75" rx="3.5" ry="9" ' + cls("forearms") + '/>' +
-      '<ellipse cx="89" cy="75" rx="3.5" ry="9" ' + cls("forearms") + '/>' +
-      // Abs
-      '<rect x="51" y="56" width="8" height="7" rx="1.5" ' + cls("abs") + '/>' +
-      '<rect x="61" y="56" width="8" height="7" rx="1.5" ' + cls("abs") + '/>' +
-      '<rect x="51" y="65" width="8" height="7" rx="1.5" ' + cls("abs") + '/>' +
-      '<rect x="61" y="65" width="8" height="7" rx="1.5" ' + cls("abs") + '/>' +
-      '<rect x="51" y="74" width="8" height="8" rx="1.5" ' + cls("abs") + '/>' +
-      '<rect x="61" y="74" width="8" height="8" rx="1.5" ' + cls("abs") + '/>' +
-      // Adductors
-      '<path d="M55,94 L59,94 L58,118 L54,114 Z" ' + cls("adductors") + '/>' +
-      '<path d="M65,94 L61,94 L62,118 L66,114 Z" ' + cls("adductors") + '/>' +
-      // Quads
-      '<ellipse cx="49" cy="108" rx="5.5" ry="15" ' + cls("quads") + '/>' +
-      '<ellipse cx="71" cy="108" rx="5.5" ry="15" ' + cls("quads") + '/>' +
-      // Calves front
-      '<ellipse cx="49" cy="138" rx="4" ry="11" ' + cls("calves") + '/>' +
-      '<ellipse cx="71" cy="138" rx="4" ry="11" ' + cls("calves") + '/>';
-  } else {
-    muscles =
-      // Traps & Upper Back
-      '<path d="M46,35 L60,30 L74,35 L66,54 L54,54 Z" ' + cls("traps") + '/>' +
-      '<rect x="47" y="42" width="26" height="16" rx="4" ' + cls("upper_back") + '/>' +
-      // Rear Delts
-      '<ellipse cx="36" cy="42" rx="6" ry="7" ' + cls("rear_delts") + '/>' +
-      '<ellipse cx="84" cy="42" rx="6" ry="7" ' + cls("rear_delts") + '/>' +
-      // Lats
-      '<path d="M42,48 L54,54 L52,78 L44,72 Z" ' + cls("lats") + '/>' +
-      '<path d="M78,48 L66,54 L68,78 L76,72 Z" ' + cls("lats") + '/>' +
-      // Triceps
-      '<ellipse cx="32" cy="58" rx="4.2" ry="9.5" ' + cls("triceps") + '/>' +
-      '<ellipse cx="88" cy="58" rx="4.2" ry="9.5" ' + cls("triceps") + '/>' +
-      // Glutes
-      '<ellipse cx="52" cy="91" rx="7.5" ry="8" ' + cls("glutes") + '/>' +
-      '<ellipse cx="68" cy="91" rx="7.5" ry="8" ' + cls("glutes") + '/>' +
-      // Hamstrings
-      '<ellipse cx="50" cy="111" rx="5.5" ry="13" ' + cls("hamstrings") + '/>' +
-      '<ellipse cx="70" cy="111" rx="5.5" ry="13" ' + cls("hamstrings") + '/>' +
-      // Calves
-      '<ellipse cx="50" cy="137" rx="4.8" ry="11" ' + cls("calves") + '/>' +
-      '<ellipse cx="70" cy="137" rx="4.8" ry="11" ' + cls("calves") + '/>';
-  }
-
-  return '<svg viewBox="0 0 120 172" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="خريطة العضلات">' +
-    bodyBase + muscles +
-    '<text x="60" y="167" text-anchor="middle" fill="#A4ADB6" font-size="9.5" font-family="Tajawal,sans-serif" font-weight="700">' + label + '</text>' +
-  '</svg>';
+  // Neutral generic fitness illustration; muscle highlighting is intentionally removed.
+  var facing = view === "front" ? "رسم توضيحي أمامي" : "رسم توضيحي خلفي";
+  return '<svg viewBox="0 0 150 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="رسم توضيحي عام لشخص رياضي">' +
+    '<defs><linearGradient id="bodyTone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E9D8C2"/><stop offset="1" stop-color="#B8A28A"/></linearGradient></defs>' +
+    '<circle cx="75" cy="25" r="15" fill="url(#bodyTone)" stroke="#8C96A0" stroke-width="2"/>' +
+    '<path d="M59 45 Q75 38 91 45 L99 91 Q88 101 75 99 Q62 101 51 91 Z" fill="url(#bodyTone)" stroke="#8C96A0" stroke-width="2"/>' +
+    '<path d="M57 51 L39 58 L25 105 Q24 112 30 114 Q36 115 39 108 L56 76 M93 51 L111 58 L125 105 Q126 112 120 114 Q114 115 111 108 L94 76" fill="none" stroke="#D8C5AE" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M64 96 L61 139 L55 177 M86 96 L89 139 L95 177" fill="none" stroke="#D8C5AE" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M75 45 L75 97" stroke="#9D8A76" stroke-width="1.5" opacity=".55"/>' +
+    '<path d="M48 181 L60 181 M90 181 L102 181" stroke="#B87D3B" stroke-width="6" stroke-linecap="round"/>' +
+    '<g fill="none" stroke="#B87D3B" stroke-width="3" stroke-linecap="round"><path d="M18 34 L29 34 M23.5 28.5 L23.5 39.5"/><path d="M121 34 L132 34 M126.5 28.5 L126.5 39.5"/></g>' +
+    '</svg><div class="generic-caption">' + facing + '</div>';
 }
 
 function buildMotionSVG(type) {
@@ -1535,66 +1238,53 @@ function buildMotionSVG(type) {
   '</svg>';
 }
 
-var YT_SHORTS_MAP = {
-  "Seated Leg Press": "https://www.youtube.com/shorts/IBcm6r04IHo",
-  "Seated Chest Press Machine": "https://www.youtube.com/shorts/XUQ8RxQWg9Q",
-  "Lat Pulldown": "https://www.youtube.com/shorts/bNmvKpJSWKM",
-  "Seated Leg Curl": "https://www.youtube.com/shorts/_lgE0gPvbik",
-  "Seated Shoulder Press Machine": "https://www.youtube.com/shorts/3_s40DZFGoI",
-  "Reverse Pec-Deck Fly": "https://www.youtube.com/shorts/7tgx6QHB0-A",
-  "Machine Biceps Curl": "https://www.youtube.com/shorts/Ie0RwCbffQk",
-  "Cable Rope Pushdown": "https://www.youtube.com/shorts/1FoWlRS2Edc",
-  "Seated / Leg Press Calf Raise": "https://www.youtube.com/shorts/DqT1h2_hQJ4",
-  "Hack Squat Machine": "https://www.youtube.com/shorts/Zgd6eFxPTxM",
-  "Chest-Supported Row Machine": "https://www.youtube.com/shorts/yrRHFZ3MDxA",
-  "Pec-Deck Chest Fly": "https://www.youtube.com/shorts/a9vQ_hwIksU",
-  "Leg Extension Machine": "https://www.youtube.com/shorts/YQsxt3P7zOI",
-  "Machine Lateral Raise": "https://www.youtube.com/shorts/Zi9nYtLsuz0",
-  "Seated Hip Abduction Machine": "https://www.youtube.com/shorts/tu4o4quPv2k",
-  "Seated Triceps Dip Machine": "https://www.youtube.com/shorts/2NOglxsG1wE",
-  "Cable Hammer Curl": "https://www.youtube.com/shorts/iy6c0HXv9ss",
-  "Seated Ab Crunch Machine": "https://www.youtube.com/shorts/-VyuBBeMElI",
-  "High-Foot Placement Leg Press": "https://www.youtube.com/shorts/EotSw18oR9w",
-  "Incline Chest Press Machine": "https://www.youtube.com/shorts/OMf2AnTRPUE",
-  "Close-Grip Neutral Lat Pulldown": "https://www.youtube.com/shorts/1PkjtyA8Y-o",
-  "Lying / Seated Leg Curl": "https://www.youtube.com/shorts/lGNeJsdqJwg",
-  "Cable Face Pull": "https://www.youtube.com/shorts/IeOqdw9WI90",
-  "Seated Hip Adduction Machine": "https://www.youtube.com/shorts/tu4o4quPv2k",
-  "Cable Bar Biceps Curl": "https://www.youtube.com/shorts/Hv9vkwHvFFU",
-  "Cable Overhead Rope Extension": "https://www.youtube.com/shorts/9Ark9S11uXw",
-  "Seated Calf Raise & Incline Plank": "https://www.youtube.com/shorts/cupSzv1lOmI"
+var GIF_DIR = "gifs/";
+var GIF_MAP = {
+  "Seated Leg Press": "007-Leg-Press.gif",
+  "Seated Chest Press Machine": "006-Chest-Press-Machine.gif",
+  "Lat Pulldown": "004-Front-Pulldown.gif",
+  "Seated Leg Curl": "009-Seated-Leg-Curl.gif",
+  "Seated Shoulder Press Machine": "007-Lever-Shoulder-Press.gif",
+  "Reverse Pec-Deck Fly": "010-Rear-Delt-Machine-Flys.gif",
+  "Machine Biceps Curl": "003-Lever-Biceps-Curl.gif",
+  "Seated / Leg Press Calf Raise": "008-Lever-Seated-Calf-Raise.gif",
+  "Hack Squat Machine": "009-Sled-Hack-Squat.gif",
+  "Chest-Supported Row Machine": "006-Seated-Row-Machine.gif",
+  "Pec-Deck Chest Fly": "004-Pec-Deck-Fly.gif",
+  "Leg Extension Machine": "010-LEG-EXTENSION.gif",
+  "Machine Lateral Raise": "007-Lateral-Raise-Machine.gif",
+  "Seated Hip Abduction Machine": "005-HiP-ABDUCTION-MACHINE.gif",
+  "Seated Triceps Dip Machine": "008-Triceps-Dip-Machine.gif",
+  "Seated Ab Crunch Machine": "009-Seated-Ab-Crunch-Machine.gif",
+  "High-Foot Placement Leg Press": "007-Leg-Press.gif",
+  "Incline Chest Press Machine": "009-Incline-Chest-Press-Machine.gif",
+  "Close-Grip Neutral Lat Pulldown": "004-Front-Pulldown.gif",
+  "Lying / Seated Leg Curl": "008-Leg-Curl.gif",
+  "Seated Hip Adduction Machine": "004-HIP-ADDUCTION-MACHINE.gif",
+  "Seated Calf Raise & Incline Plank": "008-Lever-Seated-Calf-Raise.gif",
+  "Cable Rope Pushdown": "007-Triceps-Extension-Machine.gif",
+  "Cable Hammer Curl": "002-Lever-Preacher-Curl.gif",
+  "Cable Face Pull": "010-Rear-Delt-Machine-Flys.gif",
+  "Cable Bar Biceps Curl": "003-Lever-Biceps-Curl.gif",
+  "Cable Overhead Rope Extension": "002-Lever-Tricep-Extension.gif"
 };
 
 function buildMotionNode(item) {
-  var pair = document.createElement("div");
-  pair.className = "motion-pair";
+  var wrap = document.createElement("div");
   var parts = item.nm.split("\n");
-  var enName = (parts[1] || "").trim();
-
-  var animSlot = document.createElement("div");
-  animSlot.className = "motion-slot";
-  animSlot.innerHTML = buildMotionSVG(item.anim) + '<div class="slot-lbl">الحركة التوضيحية</div>';
-  pair.appendChild(animSlot);
-
-  var ytUrl = YT_SHORTS_MAP[enName];
-  if (ytUrl) {
-    var link = document.createElement("a");
-    link.className = "yt-shorts-btn";
-    link.href = ytUrl;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", "شاهد فيديو التمرين على يوتيوب: " + parts[0]);
-    link.innerHTML =
-      '<svg class="yt-icon" viewBox="0 0 44 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
-        '<rect width="44" height="32" rx="8" fill="#FF0033"/>' +
-        '<polygon points="18,10 18,22 29,16" fill="#FFFFFF"/>' +
-      '</svg>' +
-      '<span class="yt-title">شاهد الطريقة</span>' +
-      '<span class="yt-sub">YouTube Shorts ↗</span>';
-    pair.appendChild(link);
-  }
-
-  return pair;
+  var file = GIF_MAP[(parts[1] || "").trim()];
+  var svgHTML = buildMotionSVG(item.anim);
+  if (!file) { wrap.innerHTML = svgHTML; return wrap; }
+  var img = new Image();
+  img.className = "motion-gif";
+  img.alt = "عرض توضيحي لتمرين " + parts[0];
+  img.width = 360; img.height = 360;
+  img.loading = "lazy";
+  img.decoding = "async";
+  img.onerror = function () { img.onerror = null; wrap.innerHTML = svgHTML; };
+  img.src = GIF_DIR + encodeURI(file);
+  wrap.appendChild(img);
+  return wrap;
 }
 
 function normNum(v) {
@@ -1633,49 +1323,18 @@ function load() {
 }
 load();
 
-function formatTimeNow() {
-  var d = new Date();
-  var hh = String(d.getHours()).padStart(2, "0");
-  var mm = String(d.getMinutes()).padStart(2, "0");
-  return ar(hh + ":" + mm);
-}
-
-function updateSaveUI(manual) {
-  var msg = manual ? "✓ تم الحفظ على الجهاز الساعة " + formatTimeNow() : "✓ محفوظ تلقائياً على الجهاز (" + formatTimeNow() + ")";
-  var hs = document.getElementById("hdrSave");
-  if (hs) hs.textContent = msg;
-  var bs = document.getElementById("bottomSaveStatus");
-  if (bs) {
-    bs.textContent = msg;
-    bs.className = "save-status ok";
-  }
-}
-
-function save(manual) {
+function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(st));
-    updateSaveUI(!!manual);
-  } catch (e) {
-    var hs = document.getElementById("hdrSave");
-    if (hs) hs.textContent = "تعذر الحفظ المحلي في هذا المتصفح";
-  }
+  } catch (e) {}
 }
 
 function get(id) {
   var r = st[id];
   if (!r || typeof r !== "object") r = st[id] = {};
-  if (!Array.isArray(r.s) || r.s.length < SETS) {
-    var oldS = Array.isArray(r.s) ? r.s : [];
-    r.s = oldS.slice();
-    while (r.s.length < SETS) r.s.push(0);
-  }
-  var count = r.s.length;
-  if (!Array.isArray(r.w)) r.w = Array(count).fill(r.w || "");
-  while (r.w.length < count) r.w.push("");
-  if (!Array.isArray(r.u)) r.u = Array(count).fill("kg");
-  while (r.u.length < count) r.u.push("kg");
-  if (!Array.isArray(r.r)) r.r = Array(count).fill("");
-  while (r.r.length < count) r.r.push("");
+  if (!Array.isArray(r.s) || r.s.length !== SETS) r.s = Array(SETS).fill(0);
+  if (!Array.isArray(r.w)) r.w = Array(SETS).fill(r.w || "");   // old single weight -> every set
+  while (r.w.length < SETS) r.w.push("");
   return r;
 }
 
@@ -1708,6 +1367,47 @@ themeBtn.onclick = function() {
   } catch (e) {}
   applyTheme(next);
 };
+
+// Three scheduled recovery days with selectable Zone 2 activity and persistent timing.
+var recoveryDays = [
+  { id:"sun", title:"الأحد — استشفاء" },
+  { id:"tue", title:"الثلاثاء — استشفاء" },
+  { id:"thu", title:"الخميس — استشفاء" }
+];
+var RECOVERY_KEY = "tamareen-zone2-v1", recoveryState = {};
+try { recoveryState = JSON.parse(localStorage.getItem(RECOVERY_KEY) || "{}") || {}; } catch(e) { recoveryState = {}; }
+function recoverySave() { try { localStorage.setItem(RECOVERY_KEY, JSON.stringify(recoveryState)); } catch(e) {} }
+function recoveryEntry(id) {
+  if (!recoveryState[id]) recoveryState[id] = { activity:"walking", seconds:0, runningSince:0, manual:"" };
+  return recoveryState[id];
+}
+function elapsedFor(entry) { return Math.max(0, (entry.seconds || 0) + (entry.runningSince ? Math.floor((Date.now()-entry.runningSince)/1000) : 0)); }
+function fmtTime(sec) { var m=Math.floor(sec/60), r=sec%60; return String(m).padStart(2,"0")+":"+String(r).padStart(2,"0"); }
+function renderRecovery() {
+  var root=document.getElementById("recoveryDays"); if(!root) return; root.innerHTML="";
+  recoveryDays.forEach(function(day) {
+    var e=recoveryEntry(day.id), card=mk("div","recovery-card");
+    card.appendChild(mk("h3","",day.title));
+    var lab=mk("label","","اختر الكارديو Zone 2"); card.appendChild(lab);
+    var sel=mk("select"); sel.setAttribute("aria-label","نوع الكارديو — "+day.title);
+    [["walking","المشي"],["bike","الدراجة الثابتة (جلوس)"],["swimming","السباحة"]].forEach(function(opt){ var o=mk("option","",opt[1]); o.value=opt[0]; sel.appendChild(o); });
+    sel.value=e.activity; sel.onchange=function(){e.activity=sel.value;recoverySave();}; card.appendChild(sel);
+    var timer=mk("div","timer-display",fmtTime(elapsedFor(e))); timer.id="timer-"+day.id; card.appendChild(timer);
+    var actions=mk("div","recovery-actions");
+    var toggle=mk("button", "primary", e.runningSince ? "إيقاف مؤقت" : "ابدأ المؤقت");
+    toggle.onclick=function(){ if(e.runningSince){e.seconds=elapsedFor(e);e.runningSince=0;} else {e.runningSince=Date.now();} recoverySave(); renderRecovery(); };
+    var reset=mk("button","","تصفير"); reset.onclick=function(){if(confirm("تصفير مؤقت هذا اليوم؟")){e.seconds=0;e.runningSince=0;recoverySave();renderRecovery();}};
+    actions.appendChild(toggle); actions.appendChild(reset); card.appendChild(actions);
+    var manualLabel=mk("label","","أو سجّل المدة يدوياً (بالدقائق)"); card.appendChild(manualLabel);
+    var manual=mk("input"); manual.type="number"; manual.min="0"; manual.max="300"; manual.step="1"; manual.placeholder="مثلاً ٢٥"; manual.value=e.manual||""; manual.inputMode="numeric"; card.appendChild(manual);
+    var saveManual=mk("button","primary","حفظ المدة اليدوية"); saveManual.style.width="100%"; saveManual.style.marginTop="7px";
+    saveManual.onclick=function(){var n=Number(manual.value);if(!Number.isFinite(n)||n<0||n>300){alert("أدخل مدة من ٠ إلى ٣٠٠ دقيقة.");return;}e.manual=String(n);e.seconds=Math.round(n*60);e.runningSince=0;recoverySave();renderRecovery();}; card.appendChild(saveManual);
+    var status=mk("div","recovery-status", e.runningSince ? "المؤقت يعمل الآن — احفظه بإيقافه مؤقتاً." : "المدة المسجلة: "+Math.floor(elapsedFor(e)/60)+" دقيقة"); card.appendChild(status);
+    root.appendChild(card);
+  });
+}
+renderRecovery();
+setInterval(function(){ recoveryDays.forEach(function(d){var e=recoveryEntry(d.id), el=document.getElementById("timer-"+d.id);if(el)el.textContent=fmtTime(elapsedFor(e));}); },1000);
 
 var tabs = document.getElementById("tabs"), main = document.getElementById("main"), cur = -1;
 function mk(t, c, x) {
@@ -1763,7 +1463,7 @@ function render() {
   var total = 0, done = 0;
   DATA.forEach(function(item, idx) {
     var s = get(String(idx)).s;
-    total += s.length;
+    total += SETS;
     s.forEach(function(v) { done += v; });
 
     var isLower = TAGS[sess].lower.indexOf(idx) !== -1;
@@ -1778,7 +1478,7 @@ function render() {
     var isDemoOpen = openDemos[demoKey] === true; // collapsed by default: faster load, less battery
 
     var h = mk("h2", "", item.g);
-    var counter = mk("small", "", ar(completedSets) + " / " + ar(r.s.length));
+    var counter = mk("small", "", ar(completedSets) + " / " + ar(SETS));
     h.appendChild(counter);
     main.appendChild(h);
 
@@ -1802,7 +1502,7 @@ function render() {
     var motionBox = mk("div", "motion-box");
     motionBox.appendChild(buildMotionNode(item));
     grid.appendChild(motionBox);
-    var anatomyBox = mk("div", "anatomy-box");
+    var anatomyBox = mk("div", "generic-figure");
     anatomyBox.innerHTML = buildAnatomySVG(item.view, item.primary, item.secondary);
     grid.appendChild(anatomyBox);
     panel.appendChild(grid);
@@ -1814,132 +1514,47 @@ function render() {
 
     box.appendChild(mk("div", "cap", item.cap));
 
-    var mUnit = (r.u && r.u[0] === "lbs") ? "lbs" : "kg";
-    var uRow = mk("div", "machine-unit-row");
-    uRow.appendChild(mk("span", "", "وحدة الوزن لهذا الجهاز:"));
-    var uSeg = mk("div", "unit-seg");
-    var btnKg = mk("button", mUnit === "kg" ? "on" : "", "كجم (kg)");
-    btnKg.type = "button";
-    var btnLbs = mk("button", mUnit === "lbs" ? "on" : "", "رطل (lbs)");
-    btnLbs.type = "button";
-    uSeg.appendChild(btnKg);
-    uSeg.appendChild(btnLbs);
-    uRow.appendChild(uSeg);
-    box.appendChild(uRow);
-
-    var sets = mk("div", "sets-grid");
-    var unitLabels = [];
-
-    function setMachineUnit(nextUnit) {
-      r.u = r.s.map(function () { return nextUnit; });
-      btnKg.classList.toggle("on", nextUnit === "kg");
-      btnLbs.classList.toggle("on", nextUnit === "lbs");
-      var txt = nextUnit === "lbs" ? "رطل" : "كجم";
-      unitLabels.forEach(function (el) { el.textContent = "الوزن (" + txt + ")"; });
-      save();
-    }
-    btnKg.onclick = function () { setMachineUnit("kg"); };
-    btnLbs.onclick = function () { setMachineUnit("lbs"); };
-
+    var sets = mk("div", "sets");
     r.s.forEach(function(v, si) {
-      var col = mk("div", "set-col" + (v ? " on" : ""));
-      var b = mk("button", "set-col-btn" + (v ? " on" : ""), (v ? "✓ " : "") + "مجموعة " + ar(si + 1));
+      var line = mk("div", "set-line");
+      var b = mk("button", "set" + (v ? " on" : ""), ar(si + 1));
       b.type = "button";
       b.setAttribute("aria-pressed", !!v);
+      b.setAttribute("aria-label", "مجموعة " + (si + 1));
       b.onclick = function() {
         r.s[si] = r.s[si] ? 0 : 1;
-        var doneSet = !!r.s[si];
-        b.classList.toggle("on", doneSet);
-        b.textContent = (doneSet ? "✓ " : "") + "مجموعة " + ar(si + 1);
-        b.setAttribute("aria-pressed", doneSet);
-        col.classList.toggle("on", doneSet);
+        b.classList.toggle("on", !!r.s[si]);
+        b.setAttribute("aria-pressed", !!r.s[si]);
         box.classList.toggle("ok", r.s.every(Boolean));
-        counter.textContent = ar(r.s.reduce(function (a, x) { return a + x; }, 0)) + " / " + ar(r.s.length);
+        counter.textContent = ar(r.s.reduce(function (a, x) { return a + x; }, 0)) + " / " + ar(SETS);
         save();
         refreshProgress();
       };
-      col.appendChild(b);
-
-      var wLbl = mk("div", "set-col-lbl", "الوزن (" + (mUnit === "lbs" ? "رطل" : "كجم") + ")");
-      unitLabels.push(wLbl);
-      col.appendChild(wLbl);
-
-      var k = mk("input");
+      line.appendChild(b);
+      line.appendChild(mk("span", "set-lbl", "المجموعة " + ar(si + 1) + " — " + ar(item.reps) + " تكرار"));
+      var kw = mk("div", "kg-wrap");
+      var k = mk("input", "kg");
       k.type = "text";
       k.inputMode = "decimal";
-      k.placeholder = "0";
+      k.placeholder = "الوزن";
       k.setAttribute("aria-label", "وزن المجموعة " + (si + 1));
       k.value = r.w[si];
       k.oninput = function() { r.w[si] = normNum(k.value); save(); };
-      col.appendChild(k);
-
-      col.appendChild(mk("div", "set-col-lbl", "التكرار (" + item.reps + ")"));
-      var repIn = mk("input");
-      repIn.type = "text";
-      repIn.inputMode = "numeric";
-      repIn.placeholder = item.reps;
-      repIn.setAttribute("aria-label", "تكرارات المجموعة " + (si + 1));
-      repIn.value = r.r[si];
-      repIn.oninput = function() { r.r[si] = normNum(repIn.value); save(); };
-      col.appendChild(repIn);
-
-      sets.appendChild(col);
+      kw.appendChild(k);
+      kw.appendChild(mk("span", "kg-lbl", "كجم"));
+      line.appendChild(kw);
+      sets.appendChild(line);
     });
     box.appendChild(sets);
-
-    var setActions = mk("div", "set-actions");
-    var addSetBtn = mk("button", "add-set-btn", "+ إضافة مجموعة");
-    addSetBtn.type = "button";
-    addSetBtn.onclick = function() {
-      r.s.push(0);
-      r.w.push(r.w[r.w.length - 1] || "");
-      r.u.push(r.u[0] || "kg");
-      r.r.push("");
-      save();
-      render();
-    };
-    setActions.appendChild(addSetBtn);
-    if (r.s.length > SETS) {
-      var remSetBtn = mk("button", "add-set-btn", "− حذف الأخيرة");
-      remSetBtn.type = "button";
-      remSetBtn.onclick = function() {
-        if (r.s.length <= SETS) return;
-        r.s.pop(); r.w.pop(); r.u.pop(); r.r.pop();
-        save();
-        render();
-      };
-      setActions.appendChild(remSetBtn);
-    }
-    box.appendChild(setActions);
     main.appendChild(box);
   });
 
   refreshProgress();
 
-  var saveBar = mk("div", "save-bar");
-  var saveBtn = mk("button", "save-btn", "حفظ الجلسة على الجهاز");
-  saveBtn.type = "button";
-  var saveStatus = mk("span", "save-status", "يتم الحفظ تلقائياً على هذا الجهاز");
-  saveStatus.id = "bottomSaveStatus";
-  saveBtn.onclick = function() { save(true); };
-  saveBar.appendChild(saveBtn);
-  saveBar.appendChild(saveStatus);
-  main.appendChild(saveBar);
-
   var rs = mk("button", "rst", "تصفير الجلسة");
-  var rsArmed = false, rsTimer = null;
   rs.onclick = function() {
-    if (!rsArmed) {
-      rsArmed = true;
-      rs.textContent = "اضغط مرة أخرى لتأكيد تصفير الجلسة";
-      rsTimer = setTimeout(function() {
-        rsArmed = false;
-        rs.textContent = "تصفير الجلسة";
-      }, 3000);
-      return;
-    }
-    clearTimeout(rsTimer);
-    Object.keys(st).forEach(function(k) { st[k].s = Array(st[k].s ? st[k].s.length : SETS).fill(0); });
+    if (!confirm("تصفير جميع المجموعات في هذه الجلسة؟")) return;
+    Object.keys(st).forEach(function(k) { st[k].s = Array(SETS).fill(0); });
     save();
     render();
   };
