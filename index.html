@@ -12,54 +12,45 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #F4F3EF;
+  --bg: #F8FAFC;
   --card: #FFFFFF;
-  --ink: #1E2226;
-  --mute: #525B64;
-  --line: #DCD9D0;
-  --acc: #8F5A1F;
+  --ink: #0F172A;
+  --mute: #64748B;
+  --line: #E2E8F0;
+  --acc: #0D9488;
+  --acc-dark: #0F766E;
+  --acc-soft: #CCFBF1;
   --acc-ink: #FFFFFF;
-  --steel: #525B64;
-  --done: #ECE8DF;
-  --done-border: #B87D3B;
-  --pill-bg: #E8E6DF;
-  --banner-bg: #EAE6DC;
-  --stage-bg: #1E2226;
+  --steel: #334155;
+  --done: #F0FDFA;
+  --done-border: #5EEAD4;
+  --pill-bg: #F1F5F9;
+  --banner-bg: #F8FAFC;
+  --stage-bg: #F1F5F9;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.06);
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #1E2226;
-    --card: #262B30;
-    --ink: #F4F3EF;
-    --mute: #A4ADB6;
-    --line: #363D44;
-    --acc: #B87D3B;
-    --acc-ink: #1E2226;
-    --steel: #525B64;
-    --done: #2E2B26;
-    --done-border: #B87D3B;
-    --pill-bg: #2D3339;
-    --banner-bg: #2A2F35;
-    --stage-bg: #181B1E;
-  }
-}
 :root[data-theme="dark"] {
-  --bg: #1E2226;
-  --card: #262B30;
-  --ink: #F4F3EF;
-  --mute: #A4ADB6;
-  --line: #363D44;
-  --acc: #B87D3B;
-  --acc-ink: #1E2226;
-  --steel: #525B64;
-  --done: #2E2B26;
-  --done-border: #B87D3B;
-  --pill-bg: #2D3339;
-  --banner-bg: #2A2F35;
-  --stage-bg: #181B1E;
+  --bg: #0F172A;
+  --card: #1E293B;
+  --ink: #F8FAFC;
+  --mute: #94A3B8;
+  --line: #334155;
+  --acc: #14B8A6;
+  --acc-dark: #2DD4BF;
+  --acc-soft: rgba(20, 184, 166, 0.16);
+  --acc-ink: #0F172A;
+  --steel: #475569;
+  --done: #132A2E;
+  --done-border: #14B8A6;
+  --pill-bg: #273449;
+  --banner-bg: #162032;
+  --stage-bg: #0F172A;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 * {
   box-sizing: border-box;
@@ -71,15 +62,17 @@ body {
   color: var(--ink);
   font-family: "Tajawal", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 header {
-  background: #1E2226;
-  color: #F4F3EF;
-  padding: 20px 16px 18px;
-  border-bottom: 3px solid var(--acc);
+  background: var(--card);
+  color: var(--ink);
+  padding: 16px 16px 14px;
+  border-bottom: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
 }
 .header-inner {
-  max-width: 640px;
+  max-width: 960px;
   margin: auto;
 }
 .title-row {
@@ -88,42 +81,97 @@ header {
   align-items: center;
   gap: 12px;
 }
+.title-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.save-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--acc-dark);
+  background: var(--acc-soft);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
 h1 {
   margin: 0;
-  font-size: 26px;
+  font-size: 22px;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 .theme-btn {
-  border: 1px solid #525B64;
-  background: #262B30;
-  color: #F4F3EF;
+  border: 1px solid var(--line);
+  background: var(--pill-bg);
+  color: var(--ink);
   font: inherit;
   font-size: 13px;
   font-weight: 700;
   padding: 6px 12px;
-  border-radius: 8px;
+  border-radius: 999px;
   cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--acc);
 }
 .sub {
-  color: #C5CCD3;
-  font-size: 14px;
+  color: var(--mute);
+  font-size: 13.5px;
   margin-top: 4px;
+}
+.ss {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 14px;
+  background: var(--pill-bg);
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+@media (max-width: 560px) {
+  .ss {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ss button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mute);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+.ss button.on {
+  background: var(--card);
+  color: var(--acc-dark);
+  border-color: var(--line);
+  box-shadow: var(--shadow-sm);
+}
+.prog-wrap {
+  margin-top: 12px;
 }
 .prog-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 14px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  color: #F4F3EF;
+  color: var(--mute);
+}
+.prog-row #prog {
+  color: var(--ink);
 }
 .bar {
-  height: 8px;
-  background: #363D44;
-  border-radius: 4px;
-  margin-top: 8px;
+  height: 7px;
+  background: var(--pill-bg);
+  border-radius: 999px;
+  margin-top: 6px;
   overflow: hidden;
 }
 .bar i {
@@ -131,57 +179,15 @@ h1 {
   height: 100%;
   width: 0;
   background: var(--acc);
+  border-radius: 999px;
   transition: width 0.25s ease;
 }
-.ss {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 16px;
-}
-.ss button {
-  border: 1px solid #525B64;
-  background: #262B30;
-  color: #F4F3EF;
-  font: inherit;
-  font-size: 15px;
-  font-weight: 700;
-  padding: 10px 8px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.15s, border-color 0.15s;
-}
-.ss button.on {
-  background: var(--acc);
-  color: var(--acc-ink);
-  border-color: var(--acc);
-}
-/* Recovery / Zone 2 cards */
-.recovery-wrap { max-width:640px; margin:14px auto 4px; padding:0 16px; }
-.recovery-head { font-size:18px; font-weight:800; margin:0 0 8px; }
-.recovery-note { color:var(--mute); font-size:13px; margin-bottom:10px; }
-.recovery-grid { display:grid; grid-template-columns:1fr; gap:10px; }
-.recovery-card { background:var(--card); border:1px solid var(--line); border-inline-start:4px solid var(--acc); border-radius:10px; padding:12px; }
-.recovery-card h3 { margin:0 0 8px; font-size:16px; }
-.recovery-card label { display:block; font-size:13px; color:var(--mute); font-weight:700; margin:7px 0 4px; }
-.recovery-card select,.recovery-card input { width:100%; min-height:42px; border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:var(--bg); color:var(--ink); font:inherit; }
-.recovery-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
-.recovery-actions button { flex:1; min-width:90px; border:1px solid var(--line); border-radius:8px; padding:9px; background:var(--pill-bg); color:var(--ink); font:inherit; font-weight:800; cursor:pointer; }
-.recovery-actions button.primary { background:var(--acc); color:var(--acc-ink); border-color:var(--acc); }
-.timer-display { font-family:'Space Grotesk',sans-serif; direction:ltr; text-align:center; font-size:26px; font-weight:700; padding:7px; margin-top:8px; border-radius:8px; background:var(--banner-bg); }
-.recovery-status { color:var(--mute); font-size:12px; margin-top:6px; }
-.generic-figure { background:#23282D; padding:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; min-height:190px; }
-.generic-figure svg { width:100%; max-width:145px; height:auto; display:block; }
-.generic-figure.photo-figure { background:var(--card); padding:8px; min-height:0; }
-.generic-figure.photo-figure img { display:block; width:100%; max-width:190px; aspect-ratio:1/1; object-fit:cover; border-radius:14px; }
-.generic-caption { color:#DCE1E6; font-size:11px; font-weight:700; margin-top:4px; }
-@media(min-width:560px) { .recovery-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 .tabs {
   display: flex;
   gap: 8px;
   overflow-x: auto;
   padding: 10px 16px;
-  max-width: 640px;
+  max-width: 960px;
   margin: auto;
   position: sticky;
   top: env(safe-area-inset-top, 0px);
@@ -193,85 +199,234 @@ h1 {
 .tabs::-webkit-scrollbar {
   display: none;
 }
+.tabs.hidden {
+  display: none;
+}
 .tabs button {
   flex: none;
   border: 1px solid var(--line);
   background: var(--card);
-  color: var(--ink);
+  color: var(--mute);
   font: inherit;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 700;
   padding: 6px 14px;
-  border-radius: 8px;
+  border-radius: 999px;
   cursor: pointer;
+  transition: all 0.15s ease;
 }
 .tabs button.on {
-  background: var(--steel);
-  color: #FFFFFF;
-  border-color: var(--steel);
+  background: var(--ink);
+  color: var(--card);
+  border-color: var(--ink);
 }
 main {
-  max-width: 640px;
+  max-width: 960px;
   margin: auto;
-  padding: 12px 16px 48px;
+  padding: 14px 16px 56px;
 }
-.guide-card {
-  background: var(--banner-bg);
+/* Collapsible beginner guide drawer */
+.guide-drawer {
+  background: var(--card);
   border: 1px solid var(--line);
-  border-inline-start: 4px solid var(--acc);
-  border-radius: 10px;
-  padding: 12px 14px;
+  border-radius: 12px;
+  padding: 10px 14px;
   margin-bottom: 14px;
-  font-size: 13.5px;
+  box-shadow: var(--shadow-sm);
 }
-.guide-title {
+.guide-drawer summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   font-weight: 800;
-  font-size: 15px;
-  margin-bottom: 6px;
+  font-size: 14px;
   color: var(--ink);
 }
+.guide-drawer summary::-webkit-details-marker {
+  display: none;
+}
+.guide-pill {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--acc-dark);
+  background: var(--acc-soft);
+  padding: 2px 10px;
+  border-radius: 999px;
+}
 .guide-list {
-  margin: 0;
+  margin: 10px 0 2px;
   padding-inline-start: 18px;
   color: var(--mute);
+  font-size: 13.5px;
 }
 .guide-list li {
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 .guide-list strong {
   color: var(--ink);
 }
-h2 {
+/* Recovery / Zone 2 Tab View */
+.recovery-panel {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.recovery-head {
   font-size: 18px;
   font-weight: 800;
-  margin: 20px 0 8px;
+  margin: 0 0 6px;
+}
+.recovery-note {
+  color: var(--mute);
+  font-size: 13.5px;
+  margin-bottom: 14px;
+}
+.recovery-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+@media (min-width: 680px) {
+  .recovery-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.recovery-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.recovery-card h3 {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 800;
+}
+.recovery-card label {
+  display: block;
+  font-size: 12.5px;
+  color: var(--mute);
+  font-weight: 700;
+}
+.recovery-card select,
+.recovery-card input {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 7px 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 14px;
+}
+.timer-display {
+  font-family: "Space Grotesk", sans-serif;
+  direction: ltr;
+  text-align: center;
+  font-size: 26px;
+  font-weight: 700;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+.recovery-actions {
+  display: flex;
+  gap: 8px;
+}
+.recovery-actions button {
+  flex: 1;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 9px 10px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.recovery-actions button.primary,
+.recovery-save-btn {
+  background: var(--acc);
+  color: var(--acc-ink);
+  border: 1px solid var(--acc);
+  border-radius: 9px;
+  padding: 9px 10px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.manual-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.manual-row input {
+  flex: 1;
+}
+.recovery-status {
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 600;
+}
+/* Exercise Grid & Cards */
+.ex-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+@media (min-width: 820px) {
+  .ex-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ex-block {
+  display: flex;
+  flex-direction: column;
+}
+.ex-group-head {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--mute);
+  margin: 0 0 6px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-bottom: 4px;
-  border-bottom: 1px solid var(--line);
 }
-h2 small {
-  font-size: 13px;
-  color: var(--mute);
+.ex-group-head small {
+  font-size: 12px;
+  color: var(--ink);
   font-weight: 700;
   background: var(--pill-bg);
-  padding: 2px 10px;
-  border-radius: 6px;
+  border: 1px solid var(--line);
+  padding: 2px 9px;
+  border-radius: 999px;
 }
 .ex {
   background: var(--card);
   border: 1px solid var(--line);
-  border-inline-start: 4px solid var(--steel);
-  border-radius: 10px;
+  border-radius: 14px;
   padding: 14px;
-  margin-bottom: 12px;
-  transition: background 0.15s, border-color 0.15s;
+  box-shadow: var(--shadow-sm);
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 .ex.ok {
   background: var(--done);
   border-color: var(--done-border);
-  border-inline-start-color: var(--acc);
 }
 .top {
   display: flex;
@@ -284,7 +439,7 @@ h2 small {
   align-items: center;
   flex-wrap: wrap;
   gap: 6px;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 .order-num {
   display: inline-flex;
@@ -293,85 +448,77 @@ h2 small {
   min-width: 22px;
   height: 22px;
   padding: 0 6px;
-  border-radius: 6px;
-  background: var(--pill-bg);
-  color: var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--card);
   font-size: 12px;
   font-weight: 800;
 }
 .eq-tag {
   font-size: 12px;
   font-weight: 700;
-  color: var(--acc);
-  background: var(--pill-bg);
-  padding: 2px 8px;
-  border-radius: 6px;
+  color: var(--acc-dark);
+  background: var(--acc-soft);
+  padding: 2px 9px;
+  border-radius: 999px;
 }
 .nm-ar {
   font-weight: 800;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1.3;
+  color: var(--ink);
 }
 .nm-en {
   font-family: "Space Grotesk", sans-serif;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--mute);
   margin-top: 2px;
   direction: ltr;
   text-align: right;
 }
-.cap {
-  color: var(--mute);
-  font-size: 14px;
-  margin-top: 6px;
-}
 .reps {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
-  color: #FFFFFF;
-  background: var(--steel);
-  padding: 4px 10px;
-  border-radius: 6px;
-  white-space: nowrap;
-}
-.demo-toggle {
-  margin-top: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  border: 1px solid var(--line);
-  background: var(--pill-bg);
   color: var(--ink);
-  font: inherit;
-  font-size: 13px;
-  font-weight: 700;
-  padding: 6px 12px;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.demo-toggle.active {
-  background: var(--steel);
-  color: #FFFFFF;
-  border-color: var(--steel);
+  background: var(--pill-bg);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
 }
 .demo-panel {
   margin-top: 10px;
   background: var(--stage-bg);
-  border: 1px solid #363D44;
-  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
   overflow: hidden;
 }
 .demo-grid {
   display: grid;
   grid-template-columns: 1.15fr auto 0.95fr;
-  gap: 0;
+  gap: 8px;
+  padding: 8px;
   align-items: stretch;
 }
+.motion-box {
+  position: relative;
+  background: #1E293B;
+  border-radius: 10px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.motion-box svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  display: block;
+}
 .yt-mid-box {
-  background: #181B1E;
-  border-inline-end: 1px solid #363D44;
-  padding: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -381,145 +528,144 @@ h2 small {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 5px;
   padding: 10px 8px;
-  min-width: 74px;
-  min-height: 74px;
+  min-width: 68px;
+  height: 100%;
+  min-height: 76px;
   border-radius: 10px;
-  background: #23282D;
-  border: 1px solid #363D44;
-  color: #F4F3EF;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink);
   text-decoration: none;
   text-align: center;
-  transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .yt-icon-link:hover,
 .yt-icon-link:focus-visible {
   border-color: #FF0033;
-  background: #2C3238;
+  box-shadow: var(--shadow-md);
   transform: translateY(-1px);
 }
 .yt-icon-link svg {
-  width: 40px;
-  height: 28px;
+  width: 36px;
+  height: 26px;
   display: block;
 }
 .yt-icon-lbl {
   font-size: 11px;
   font-weight: 800;
-  color: #FFFFFF;
+  color: var(--ink);
   line-height: 1.2;
+}
+.generic-figure.photo-figure {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.generic-figure.photo-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: 140px;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 7px;
 }
 @media (max-width: 440px) {
   .demo-grid {
     grid-template-columns: 1fr;
   }
-  .yt-mid-box {
-    border-inline-end: none;
-    border-top: 1px solid #363D44;
-    border-bottom: 1px solid #363D44;
-    padding: 6px 10px;
-  }
   .yt-icon-link {
     flex-direction: row;
     width: 100%;
-    min-height: 46px;
+    height: auto;
+    min-height: 44px;
     padding: 8px 12px;
   }
-}
-.motion-box {
-  position: relative;
-  background: #1E2226;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border-inline-end: 1px solid #363D44;
-}
-.motion-box svg {
-  width: 100%;
-  max-width: 260px;
-  height: auto;
-  display: block;
-}
-.phase-pill {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  background: rgba(30, 34, 38, 0.88);
-  border: 1px solid #525B64;
-  color: #F4F3EF;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 2px 8px;
-  border-radius: 6px;
-}
-.anatomy-box {
-  background: #23282D;
-  padding: 8px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.anatomy-box svg {
-  width: 100%;
-  max-width: 145px;
-  height: auto;
-  display: block;
+  .generic-figure.photo-figure img {
+    max-height: 190px;
+  }
 }
 .muscle-footer {
-  background: #262B30;
-  border-top: 1px solid #363D44;
-  padding: 8px 12px;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  padding: 8px 10px;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
   align-items: center;
-  font-size: 12.5px;
-  color: #F4F3EF;
+  font-size: 12px;
 }
 .m-chip-p {
-  background: #8F5A1F;
-  color: #FFFFFF;
+  background: var(--acc-soft);
+  color: var(--acc-dark);
   font-weight: 700;
   padding: 2px 8px;
-  border-radius: 6px;
+  border-radius: 999px;
 }
 .m-chip-s {
-  background: #363D44;
-  color: #DCE1E6;
+  background: var(--pill-bg);
+  color: var(--mute);
   font-weight: 600;
   padding: 2px 8px;
-  border-radius: 6px;
+  border-radius: 999px;
 }
-.row {
+.cap {
+  color: var(--mute);
+  font-size: 13.5px;
+  margin-top: 10px;
+  line-height: 1.5;
+}
+.sets {
+  margin-top: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 6px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.set-line {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px dashed var(--line);
-  flex-wrap: wrap;
+  padding: 4px 0;
+}
+.set-line + .set-line {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
 }
 .set {
-  width: 44px;
-  height: 44px;
-  border-radius: 8px;
-  border: 2px solid var(--steel);
-  background: transparent;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 2px solid var(--line);
+  background: var(--card);
   color: var(--ink);
   font: inherit;
-  font-size: 16px;
+  font-size: 14px;
   font-weight: 800;
   cursor: pointer;
+  flex-shrink: 0;
   transition: all 0.12s ease;
 }
 .set.on {
   background: var(--acc);
   border-color: var(--acc);
   color: var(--acc-ink);
+}
+.set-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
 }
 .kg-wrap {
   display: flex;
@@ -528,161 +674,90 @@ h2 small {
   margin-inline-start: auto;
 }
 .kg-lbl {
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 700;
   color: var(--mute);
 }
 .kg {
-  width: 82px;
-  height: 42px;
+  width: 74px;
+  height: 36px;
   border: 1px solid var(--line);
-  background: var(--bg);
+  background: var(--card);
   color: var(--ink);
   border-radius: 8px;
-  padding: 8px;
+  padding: 4px 8px;
   font-family: "Inter", "Tajawal", sans-serif;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   text-align: center;
 }
 .rst {
-  margin-top: 24px;
+  margin-top: 22px;
   width: 100%;
   border: 1px solid var(--line);
   background: var(--card);
   color: var(--mute);
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   padding: 12px 16px;
-  border-radius: 10px;
+  border-radius: 12px;
   cursor: pointer;
+  box-shadow: var(--shadow-sm);
 }
-.rst:active {
-  background: var(--pill-bg);
+.rst:hover {
+  border-color: #EF4444;
+  color: #DC2626;
 }
 button:focus-visible,
-input:focus-visible {
-  outline: 3px solid var(--acc);
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--acc);
   outline-offset: 2px;
 }
-
 /* Smooth 3.2s looping exercise animations */
-@keyframes legPressAnim {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(-34px); }
-}
-@keyframes chestPressAnim {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(-28px); }
-}
-@keyframes latPullAnim {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(42px); }
-}
-@keyframes legCurlAnim {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(52deg); }
-}
-@keyframes shoulderPressAnim {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-34px); }
-}
-@keyframes revFlyAnim {
-  0%, 100% { transform: scaleX(1); }
-  50% { transform: scaleX(0.45); }
-}
-@keyframes bicepCurlAnim {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-68deg); }
-}
-@keyframes triPushAnim {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(58deg); }
-}
-@keyframes calfAnim {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-@keyframes hackSquatAnim {
-  0%, 100% { transform: translate(0px, 0px); }
-  50% { transform: translate(-16px, 24px); }
-}
-@keyframes rowPullAnim {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(28px); }
-}
-@keyframes pecFlyAnim {
-  0%, 100% { transform: scaleX(1); }
-  50% { transform: scaleX(0.35); }
-}
-@keyframes legExtAnim {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-58deg); }
-}
-@keyframes latRaiseAnim {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-52deg); }
-}
-@keyframes hipAbdAnim {
-  0%, 100% { transform: scaleX(0.55); }
-  50% { transform: scaleX(1.05); }
-}
-@keyframes hipAddAnim {
-  0%, 100% { transform: scaleX(1.05); }
-  50% { transform: scaleX(0.55); }
-}
-@keyframes crunchAnim {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-24deg); }
-}
-@keyframes inclinePressAnim {
-  0%, 100% { transform: translate(0px, 0px); }
-  50% { transform: translate(-20px, -22px); }
-}
-@keyframes facePullAnim {
-  0%, 100% { transform: translateX(0px); }
-  50% { transform: translateX(30px); }
-}
-@keyframes overheadTriAnim {
-  0%, 100% { transform: rotate(0deg); }
-  50% { transform: rotate(-55deg); }
-}
-@keyframes pulseMuscle {
-  0%, 100% { opacity: 0.72; }
-  50% { opacity: 1; }
-}
-
-.anim-legpress { animation: legPressAnim 3s ease-in-out infinite; }
-.anim-chestpress { animation: chestPressAnim 3s ease-in-out infinite; }
-.anim-latpull { animation: latPullAnim 3s ease-in-out infinite; }
-.anim-legcurl { transform-origin: 122px 112px; animation: legCurlAnim 3s ease-in-out infinite; }
-.anim-shoulderpress { animation: shoulderPressAnim 3s ease-in-out infinite; }
-.anim-revfly { transform-origin: 120px 80px; animation: revFlyAnim 3s ease-in-out infinite; }
-.anim-bicep { transform-origin: 118px 96px; animation: bicepCurlAnim 3s ease-in-out infinite; }
-.anim-tripush { transform-origin: 112px 74px; animation: triPushAnim 3s ease-in-out infinite; }
-.anim-calf { animation: calfAnim 2.6s ease-in-out infinite; }
+@keyframes legPressAnim { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-34px); } }
+@keyframes chestPressAnim { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(-28px); } }
+@keyframes latPullAnim { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(42px); } }
+@keyframes legCurlAnim { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(52deg); } }
+@keyframes shoulderPressAnim { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-34px); } }
+@keyframes revFlyAnim { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.45); } }
+@keyframes bicepCurlAnim { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-68deg); } }
+@keyframes triPushAnim { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(58deg); } }
+@keyframes calfAnim { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+@keyframes hackSquatAnim { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-16px, 24px); } }
+@keyframes rowPullAnim { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(28px); } }
+@keyframes pecFlyAnim { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.35); } }
+@keyframes legExtAnim { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-58deg); } }
+@keyframes latRaiseAnim { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(45deg); } }
+@keyframes hipAbdAnim { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(1.18); } }
+@keyframes hipAddAnim { 0%, 100% { transform: scaleX(1.15); } 50% { transform: scaleX(0.92); } }
+@keyframes crunchAnim { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-28deg); } }
+@keyframes inclineAnim { 0%, 100% { transform: translate(0px, 0px); } 50% { transform: translate(-22px, -16px); } }
+@keyframes facePullAnim { 0%, 100% { transform: translateX(0px); } 50% { transform: translateX(30px); } }
+@keyframes ohTriAnim { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-55deg); } }
+.anim-legpress { animation: legPressAnim 3.2s ease-in-out infinite; }
+.anim-chestpress { animation: chestPressAnim 3.2s ease-in-out infinite; }
+.anim-latpull { animation: latPullAnim 3.2s ease-in-out infinite; }
+.anim-legcurl { transform-box: fill-box; transform-origin: right center; animation: legCurlAnim 3.2s ease-in-out infinite; }
+.anim-shoulderpress { animation: shoulderPressAnim 3.2s ease-in-out infinite; }
+.anim-revfly { transform-box: fill-box; transform-origin: center; animation: revFlyAnim 3.2s ease-in-out infinite; }
+.anim-bicep { transform-box: fill-box; transform-origin: right center; animation: bicepCurlAnim 3.2s ease-in-out infinite; }
+.anim-tripush { transform-box: fill-box; transform-origin: right top; animation: triPushAnim 3.2s ease-in-out infinite; }
+.anim-calf { animation: calfAnim 3.2s ease-in-out infinite; }
 .anim-hacksquat { animation: hackSquatAnim 3.2s ease-in-out infinite; }
-.anim-row { animation: rowPullAnim 3s ease-in-out infinite; }
-.anim-pecfly { transform-origin: 120px 80px; animation: pecFlyAnim 3s ease-in-out infinite; }
-.anim-legext { transform-origin: 124px 108px; animation: legExtAnim 3s ease-in-out infinite; }
-.anim-latraise { transform-origin: 102px 66px; animation: latRaiseAnim 3s ease-in-out infinite; }
-.anim-hipabd { transform-origin: 120px 105px; animation: hipAbdAnim 3s ease-in-out infinite; }
-.anim-hipadd { transform-origin: 120px 105px; animation: hipAddAnim 3s ease-in-out infinite; }
-.anim-crunch { transform-origin: 116px 108px; animation: crunchAnim 3s ease-in-out infinite; }
-.anim-incline { animation: inclinePressAnim 3s ease-in-out infinite; }
-.anim-facepull { animation: facePullAnim 3s ease-in-out infinite; }
-.anim-ohtri { transform-origin: 118px 66px; animation: overheadTriAnim 3s ease-in-out infinite; }
-.m-active { animation: pulseMuscle 2.2s ease-in-out infinite; }
-.motion-gif { width: 100%; max-width: 260px; height: auto; display: block; border-radius: 8px; background: #fff; }
-.demo-toggle { min-height: 44px; }
-@media (prefers-reduced-motion: reduce) {
-  [class*="anim-"], .m-active { animation: none !important; }
-}
-.sets { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); }
-.set-line { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-.set-lbl { flex: 1; font-size: 14px; font-weight: 700; }
-.motion-gif { max-width: 300px; }
+.anim-row { animation: rowPullAnim 3.2s ease-in-out infinite; }
+.anim-pecfly { transform-box: fill-box; transform-origin: center; animation: pecFlyAnim 3.2s ease-in-out infinite; }
+.anim-legext { transform-box: fill-box; transform-origin: top center; animation: legExtAnim 3.2s ease-in-out infinite; }
+.anim-latraise { transform-box: fill-box; transform-origin: top right; animation: latRaiseAnim 3.2s ease-in-out infinite; }
+.anim-hipabd { transform-box: fill-box; transform-origin: center top; animation: hipAbdAnim 3.2s ease-in-out infinite; }
+.anim-hipadd { transform-box: fill-box; transform-origin: center top; animation: hipAddAnim 3.2s ease-in-out infinite; }
+.anim-crunch { transform-box: fill-box; transform-origin: bottom center; animation: crunchAnim 3.2s ease-in-out infinite; }
+.anim-incline { animation: inclineAnim 3.2s ease-in-out infinite; }
+.anim-facepull { animation: facePullAnim 3.2s ease-in-out infinite; }
+.anim-ohtri { transform-box: fill-box; transform-origin: right bottom; animation: ohTriAnim 3.2s ease-in-out infinite; }
+.motion-gif { width: 100%; max-width: 240px; height: auto; max-height: 140px; object-fit: contain; display: block; border-radius: 8px; }
 </style>
 </head>
 <body>
@@ -690,22 +765,22 @@ input:focus-visible {
   <div class="header-inner">
     <div class="title-row">
       <h1>برنامج التمارين — أجهزة</h1>
-      <button class="theme-btn" id="themeBtn" type="button">المظهر</button>
+      <div class="title-actions">
+        <span class="save-pill" id="saveStatus">محفوظ تلقائياً ✓</span>
+        <button class="theme-btn" id="themeBtn" type="button">وضع ليلي</button>
+      </div>
     </div>
     <div class="sub">برنامج جسم كامل للمبتدئين — مقاومة لبناء العضلات مع كارديو Zone 2 في أيام الاستشفاء.</div>
     <div class="ss" id="sess"></div>
-    <div class="prog-row">
-      <span>تقدّم الجلسة</span>
-      <span id="prog">٠ من ٠ مجموعة</span>
+    <div class="prog-wrap" id="progWrap">
+      <div class="prog-row">
+        <span>تقدّم الجلسة</span>
+        <span id="prog">٠ من ٠ مجموعة</span>
+      </div>
+      <div class="bar"><i id="fill"></i></div>
     </div>
-    <div class="bar"><i id="fill"></i></div>
   </div>
 </header>
-<section class="recovery-wrap" aria-label="أيام الاستشفاء والكارديو">
-  <h2 class="recovery-head">أيام الاستشفاء — Zone 2</h2>
-  <div class="recovery-note">الأحد والثلاثاء والخميس: اختر نشاطاً مريحاً لمدة ٢٠–٣٠ دقيقة. الجمعة راحة كاملة. اجعل الشدة متوسطة بحيث تستطيع التحدث بجمل كاملة.</div>
-  <div class="recovery-grid" id="recoveryDays"></div>
-</section>
 <nav class="tabs" id="tabs"></nav>
 <main id="main"></main>
 <script>
@@ -1364,7 +1439,7 @@ function refreshProgress() {
 
 var SETS = 3, KEY, st = {}, DATA = [], sess = "A", openDemos = {};
 try {
-  sess = (function(v) { return v === "B" || v === "C" ? v : "A"; })(localStorage.getItem("tamareen-beg-sess"));
+  sess = (function(v) { return v === "B" || v === "C" || v === "Z2" ? v : "A"; })(localStorage.getItem("tamareen-beg-sess"));
 } catch (e) {}
 
 function load() {
@@ -1382,6 +1457,8 @@ load();
 function save() {
   try {
     localStorage.setItem(KEY, JSON.stringify(st));
+    var sp = document.getElementById("saveStatus");
+    if (sp) sp.textContent = "تم الحفظ ✓";
   } catch (e) {}
 }
 
@@ -1400,23 +1477,17 @@ function ar(n) {
 
 var themeBtn = document.getElementById("themeBtn");
 function applyTheme(t) {
-  if (t === "dark" || t === "light") {
-    document.documentElement.setAttribute("data-theme", t);
-  } else {
-    document.documentElement.removeAttribute("data-theme");
-  }
-  var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
-    (!document.documentElement.hasAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-  themeBtn.textContent = isDark ? "وضع نهاري" : "وضع ليلي";
+  var mode = t === "dark" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", mode);
+  themeBtn.textContent = mode === "dark" ? "وضع نهاري" : "وضع ليلي";
 }
 try {
   applyTheme(localStorage.getItem("tamareen-theme"));
 } catch (e) {
-  applyTheme(null);
+  applyTheme("light");
 }
 themeBtn.onclick = function() {
-  var isDark = document.documentElement.getAttribute("data-theme") === "dark" ||
-    (!document.documentElement.hasAttribute("data-theme") && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var isDark = document.documentElement.getAttribute("data-theme") === "dark";
   var next = isDark ? "light" : "dark";
   try {
     localStorage.setItem("tamareen-theme", next);
@@ -1444,7 +1515,7 @@ function renderRecovery() {
   recoveryDays.forEach(function(day) {
     var e=recoveryEntry(day.id), card=mk("div","recovery-card");
     card.appendChild(mk("h3","",day.title));
-    var lab=mk("label","","اختر الكارديو Zone 2"); card.appendChild(lab);
+    var lab=mk("label","","نوع الكارديو (Zone 2)"); card.appendChild(lab);
     var sel=mk("select"); sel.setAttribute("aria-label","نوع الكارديو — "+day.title);
     [["walking","المشي"],["bike","الدراجة الثابتة (جلوس)"],["swimming","السباحة"]].forEach(function(opt){ var o=mk("option","",opt[1]); o.value=opt[0]; sel.appendChild(o); });
     sel.value=e.activity; sel.onchange=function(){e.activity=sel.value;recoverySave();}; card.appendChild(sel);
@@ -1454,15 +1525,16 @@ function renderRecovery() {
     toggle.onclick=function(){ if(e.runningSince){e.seconds=elapsedFor(e);e.runningSince=0;} else {e.runningSince=Date.now();} recoverySave(); renderRecovery(); };
     var reset=mk("button","","تصفير"); var rArm=false; reset.onclick=function(){if(!rArm){rArm=true;reset.textContent="تأكيد؟";setTimeout(function(){rArm=false;reset.textContent="تصفير";},2500);return;}e.seconds=0;e.runningSince=0;recoverySave();renderRecovery();};
     actions.appendChild(toggle); actions.appendChild(reset); card.appendChild(actions);
-    var manualLabel=mk("label","","أو سجّل المدة يدوياً (بالدقائق)"); card.appendChild(manualLabel);
-    var manual=mk("input"); manual.type="number"; manual.min="0"; manual.max="300"; manual.step="1"; manual.placeholder="مثلاً ٢٥"; manual.value=e.manual||""; manual.inputMode="numeric"; card.appendChild(manual);
-    var saveManual=mk("button","primary","حفظ المدة اليدوية"); saveManual.style.width="100%"; saveManual.style.marginTop="7px";
-    saveManual.onclick=function(){var n=Number(manual.value);if(!Number.isFinite(n)||n<0||n>300){status.textContent="أدخل مدة من ٠ إلى ٣٠٠ دقيقة.";return;}e.manual=String(n);e.seconds=Math.round(n*60);e.runningSince=0;recoverySave();renderRecovery();}; card.appendChild(saveManual);
+    var manualLabel=mk("label","","تسجيل يدوي (دقائق)"); card.appendChild(manualLabel);
+    var mRow=mk("div","manual-row");
+    var manual=mk("input"); manual.type="number"; manual.min="0"; manual.max="300"; manual.step="1"; manual.placeholder="مثلاً ٢٥"; manual.value=e.manual||""; manual.inputMode="numeric"; mRow.appendChild(manual);
+    var saveManual=mk("button","recovery-save-btn","حفظ");
+    saveManual.onclick=function(){var n=Number(manual.value);if(!Number.isFinite(n)||n<0||n>300){status.textContent="أدخل مدة من ٠ إلى ٣٠٠ دقيقة.";return;}e.manual=String(n);e.seconds=Math.round(n*60);e.runningSince=0;recoverySave();renderRecovery();}; mRow.appendChild(saveManual);
+    card.appendChild(mRow);
     var status=mk("div","recovery-status", e.runningSince ? "المؤقت يعمل الآن — احفظه بإيقافه مؤقتاً." : "المدة المسجلة: "+Math.floor(elapsedFor(e)/60)+" دقيقة"); card.appendChild(status);
     root.appendChild(card);
   });
 }
-renderRecovery();
 setInterval(function(){ recoveryDays.forEach(function(d){var e=recoveryEntry(d.id), el=document.getElementById("timer-"+d.id);if(el)el.textContent=fmtTime(elapsedFor(e));}); },1000);
 
 var tabs = document.getElementById("tabs"), main = document.getElementById("main"), cur = -1;
@@ -1522,18 +1594,39 @@ function render() {
   tabs.innerHTML = "";
   var sb = document.getElementById("sess");
   sb.innerHTML = "";
+  var progWrap = document.getElementById("progWrap");
 
-  [["A", "جلسة أ"], ["B", "جلسة ب"], ["C", "جلسة ج"]].forEach(function(p) {
+  [["A", "جلسة أ"], ["B", "جلسة ب"], ["C", "جلسة ج"], ["Z2", "الاستشفاء (Zone 2)"]].forEach(function(p) {
     var b = mk("button", p[0] === sess ? "on" : "", p[1]);
     b.onclick = function() {
       sess = p[0];
       try { localStorage.setItem("tamareen-beg-sess", sess); } catch (e) {}
-      load();
+      if (sess !== "Z2") load();
       cur = -1;
       render();
     };
     sb.appendChild(b);
   });
+
+  main.innerHTML = "";
+
+  if (sess === "Z2") {
+    tabs.classList.add("hidden");
+    if (progWrap) progWrap.style.display = "none";
+    var panel = mk("section", "recovery-panel");
+    panel.setAttribute("aria-label", "أيام الاستشفاء والكارديو");
+    panel.appendChild(mk("h2", "recovery-head", "أيام الاستشفاء — Zone 2"));
+    panel.appendChild(mk("div", "recovery-note", "الأحد والثلاثاء والخميس: اختر نشاطاً مريحاً لمدة ٢٠–٣٠ دقيقة. الجمعة راحة كاملة. اجعل الشدة متوسطة بحيث تستطيع التحدث بجمل كاملة."));
+    var rGrid = mk("div", "recovery-grid");
+    rGrid.id = "recoveryDays";
+    panel.appendChild(rGrid);
+    main.appendChild(panel);
+    renderRecovery();
+    return;
+  }
+
+  tabs.classList.remove("hidden");
+  if (progWrap) progWrap.style.display = "";
 
   [["الكل", -1], ["المركبة", 0], ["العلوي", 1], ["السفلي", 2]].forEach(function(p) {
     var b = mk("button", p[1] === cur ? "on" : "", p[0]);
@@ -1544,22 +1637,25 @@ function render() {
     tabs.appendChild(b);
   });
 
-  main.innerHTML = "";
-
-  var guide = mk("div", "guide-card");
-  guide.appendChild(mk("div", "guide-title", "إرشادات البداية والتدرّج الآمن"));
+  var guide = mk("details", "guide-drawer");
+  var summary = mk("summary", "", "إرشادات البداية والتدرّج الآمن");
+  summary.appendChild(mk("span", "guide-pill", "عرض / إخفاء"));
+  guide.appendChild(summary);
   var ul = mk("ul", "guide-list");
   [
     "<strong>الإحماء (٥ دقائق):</strong> مشي خفيف أو دراجة ثابتة + مجموعتان بوزن خفيف جداً قبل التمرين الأول.",
     "<strong>التدرّج في الوزن:</strong> ابدأ بوزن يسمح بأداء نظيف مع إبقاء تكرارين في الاحتياط؛ وعند إتمام الحد الأعلى للتكرارات في المجموعات الثلاث، زد الوزن بمقدار درجة واحدة.",
     "<strong>الراحة والاستشفاء:</strong> ٩٠–١٢٠ ثانية للتمارين المركبة، و٦٠–٩٠ ثانية للعزل، مع يوم راحة على الأقل بين الجلسات ومشي ٢٠–٣٠ دقيقة في أيام الراحة."
-  ].forEach(function(html) {
+  ].forEach(function(htmlItem) {
     var li = document.createElement("li");
-    li.innerHTML = html;
+    li.innerHTML = htmlItem;
     ul.appendChild(li);
   });
   guide.appendChild(ul);
   main.appendChild(guide);
+
+  var exGrid = mk("div", "ex-grid");
+  main.appendChild(exGrid);
 
   var total = 0, done = 0;
   DATA.forEach(function(item, idx) {
@@ -1578,10 +1674,11 @@ function render() {
     var demoKey = sess + "-" + idx;
     var isDemoOpen = openDemos[demoKey] === true; // collapsed by default: faster load, less battery
 
-    var h = mk("h2", "", item.g);
+    var exBlock = mk("div", "ex-block");
+    var h = mk("h2", "ex-group-head", item.g);
     var counter = mk("small", "", ar(completedSets) + " / " + ar(SETS));
     h.appendChild(counter);
-    main.appendChild(h);
+    exBlock.appendChild(h);
 
     var box = mk("div", "ex" + (r.s.every(Boolean) ? " ok" : ""));
     var top = mk("div", "top"), l = mk("div");
@@ -1673,7 +1770,8 @@ function render() {
       sets.appendChild(line);
     });
     box.appendChild(sets);
-    main.appendChild(box);
+    exBlock.appendChild(box);
+    exGrid.appendChild(exBlock);
   });
 
   refreshProgress();
